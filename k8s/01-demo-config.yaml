@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: demo-config
+  namespace: reloader-demo
+data:
+  APP_MESSAGE: "Hello from ConfigMap v1"
+  APP_THEME: "ocean"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: demo-files
+  namespace: reloader-demo
+data:
+  banner.txt: "Welcome banner v1 (Normal Volume - kubelet 會自動同步)"
+  mode.txt: "normal-v1 (subPath Volume - kubelet 不會自動同步)"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: demo-secret
+  namespace: reloader-demo
+type: Opaque
+# 注意：stringData 在套用後會被 K8s 自動轉成 Base64 存於 data（Base64 ≠ 加密）
+stringData:
+  API_KEY: "demo-token-2026-v1"
